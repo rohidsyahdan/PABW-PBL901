@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Microservice | Car Project</title>
+
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/static/css/style.css" rel="stylesheet">
+  </head>
+  <body>
+
+  <div class="container-fluid" style="padding: 20px;">
+        <div class="row">
+            <div class="col-md-12">
+                <h1>Microservice {{ servermana if servermana else 'MS1' }} | Car Project</h1>
+                <h3>Demo:
+                        <a href="{{url_for('createcar', ms=servermana if servermana else 'MS1')}}">Create</a>
+                        /
+                        <a href="{{url_for('readcar', ms=servermana if servermana else 'MS1')}}">Read</a>
+                        /
+                        <a href="{{url_for('updatecar_with_ms', ms=servermana if servermana else 'MS1')}}">Update</a>
+                        /
+                        <a href="{{url_for('deletecar_with_ms', ms=servermana if servermana else 'MS1')}}">Delete</a>
+                        /
+                        <a href="{{url_for('searchcar')}}">Search</a>
+                </h3> 
+                <hr>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-12">
+                {% if car %}
+                    <div class="col-md-6">
+                        <h4>Update Car Data (Server Target: {{ servermana }})</h4>
+                        
+                        <form action="/updatecarsave_{{ servermana|lower }}" method="POST" class="mt-3">
+                            
+                            <div class="form-group mb-3">
+                                <label class="form-label">Car ID (Read-Only)</label>
+                                <input type="text" name="carId" class="form-control" value="{{ car.id if car else '' }}" readonly required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Car Name</label>
+                                <input type="text" name="carName" class="form-control" value="{{ car.carname if car else '' }}" required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Car Brand</label>
+                                <input type="text" name="carBrand" class="form-control" value="{{ car.carbrand if car else '' }}" required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Car Model</label>
+                                <input type="text" name="carModel" class="form-control" value="{{ car.carmodel if car else '' }}" required>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label class="form-label">Car Price</label>
+                                <input type="number" name="carPrice" class="form-control" value="{{ car.carprice if car else '' }}" required>
+                            </div>
+
+                            <button type="submit" class="btn btn-warning">Simpan Perubahan</button>
+                            <a href="{{ url_for('updatecar_with_ms', ms=servermana) }}" class="btn btn-secondary">Batal</a>
+                        </form>
+                    </div>
+
+                {% else %}
+                    <h4>Update Car Data (Silakan Pilih Data yang Ingin Diubah)</h4>
+                    
+                    {% if rows and rows|length > 0 %}
+                        <table class="table table-bordered table-striped table-hover mt-3">
+                            <thead class="table-warning" style="background-color: #ffc107; color: black;">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Car Name</th>
+                                    <th>Brand</th>
+                                    <th>Model</th>
+                                    <th>Price</th>
+                                    <th>Description</th>
+                                    <th style="text-align: center;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for row in rows %}
+                                <tr>
+                                    <td>{{ row.id }}</td>
+                                    <td>{{ row.carname }}</td>
+                                    <td>{{ row.carbrand }}</td>
+                                    <td>{{ row.carmodel }}</td>
+                                    <td>{{ row.carprice }}</td>
+                                    <td>{{ row.description }}</td>
+                                    <td style="text-align: center;">
+                                        <a href="/updatecar/{{ servermana if servermana else 'MS1' }}/{{ row.id }}" 
+                                           class="btn btn-warning btn-sm">
+                                           Pilih untuk Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <div class="alert alert-info mt-3">Tidak ada data mobil yang tersedia di dalam server ini.</div>
+                    {% endif %}
+                {% endif %}
+            </div>
+        </div>
+  </div>
+
+    <script src="/static/js/jquery.min.js"></script>
+    <script src="/static/js/bootstrap.min.js"></script>
+  </body>
+</html>
